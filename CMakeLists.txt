@@ -6,7 +6,7 @@ if(POLICY CMP0075)
     cmake_policy(SET CMP0075 NEW)
 endif()
 
-file(STRINGS "VERSION" VERSION)
+file(STRINGS "VERSION_FILE" VERSION)
 
 project(ebusd)
 
@@ -14,6 +14,10 @@ include(GNUInstallDirs)
 include(CheckFunctionExists)
 include(CheckCXXSourceRuns)
 include(CheckIncludeFile)
+
+if(APPLE)
+add_compile_definitions(APPLE)
+endif()
 
 set(PACKAGE ${CMAKE_PROJECT_NAME})
 set(PACKAGE_NAME ${CMAKE_PROJECT_NAME})
@@ -69,7 +73,11 @@ check_include_file(time.h HAVE_TIME_H)
 check_include_file(termios.h HAVE_TERMIOS_H)
 check_function_exists(cfsetspeed HAVE_CFSETSPEED)
 
+if(NOT APPLE)
 set(CMAKE_REQUIRED_LIBRARIES pthread rt)
+else()
+set(CMAKE_REQUIRED_LIBRARIES pthread)
+endif()
 check_function_exists(pthread_setname_np HAVE_PTHREAD_SETNAME_NP)
 check_function_exists(pselect HAVE_PSELECT)
 check_function_exists(ppoll HAVE_PPOLL)
