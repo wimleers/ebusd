@@ -30,6 +30,12 @@
 #else
   #include <endian.h>
 #endif
+#if defined(APPLE)
+  #include <sys/poll.h>
+#endif
+#if defined(FreeBSD)
+  #include <poll.h>
+#endif
 
 /** typedef for referencing @a sockaddr_in within namespace. */
 typedef struct sockaddr_in socketaddress;
